@@ -13,6 +13,13 @@
 #         self.right = right
 class Solution:
     def buildTree(self, preorder: list[int], inorder: list[int]) -> TreeNode | None:
-        
-# @lc code=end
+        if not preorder : 
+            return None
+
+        left_size = inorder.index(preorder[0])
+        left = self.buildTree(preorder[1 : 1 + left_size], inorder[: left_size ])
+        right = self.buildTree(preorder[1 + left_size : ], inorder[1 + left_size : ])
+
+        return TreeNode(preorder[0], left, right )
+        # @lc code=end
 
