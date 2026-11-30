@@ -13,21 +13,24 @@ class Solution:
         path = []
         n = len(nums)
 
-        def dfs(i):
+        def dfs(i: int ):
             if i == n:
                 res.append(path[:])
-                return
+                return 
+
+            # 选 
+            path.append(nums[i])
+            dfs( i + 1 )
+            path.pop()
+
 
             # 不选
-            j = i
-            while j + 1 < n and nums[j + 1] == nums[j]:
-                j += 1
+            j = i 
+            while j + 1 < n and nums[j] == nums[j+1]:
+                j = j + 1
+
             dfs(j + 1)
 
-            # 选
-            path.append(nums[i])
-            dfs(i + 1)
-            path.pop()
 
         dfs(0)
         return res
