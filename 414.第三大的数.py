@@ -5,25 +5,24 @@
 #
 
 # @lc code=start
-import random
+import heapq
+
 class Solution:
-    def thirdMax(self, nums) -> int :
+    def thirdMax(self, nums: list[int]) -> int:
+        hp = []
+        seen = set()
+        for x in nums:
+            if x in seen:
+                continue
+            seen.add(x)
+            heapq.heappush(hp, x)
+            if len(hp) > 3:
+                heapq.heappop(hp)
+
+        return hp[0] if len(hp) == 3 else max(hp)
+
         
 
-        def quick_sort(arr, k):
-            pivot = random.choice(nums)
-            big = [x for x in nums if x > pivot]
-            mid = [x for x in nums if x == pivot ]
-            small = [x for x in nums if x < pivot ]
-
-            if len(big) >= k:
-                return quick_sort(big, k )
-            elif len(big) + len(mid) < k :
-                return quick_sort(small, k - len(big) - len(mid ))
-
-            return pivot
-
-        return quick_sort(set(nums), 3) 
 
 
 

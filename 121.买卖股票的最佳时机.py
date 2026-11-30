@@ -52,13 +52,14 @@
 # @lc code=start
 class Solution:
     def maxProfit(self, prices: list[int]) -> int:
-        min_cost = +inf
+        min_cost = + inf
         max_profit = -inf
 
-        for x in prices:
-            min_cost = min(min_cost, x)
+        for x  in prices:
+            min_cost = min(min_cost , x)
             max_profit = max(max_profit, x - min_cost)
 
         return max_profit 
+    
 # @lc code=end1
 
