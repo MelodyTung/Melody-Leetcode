@@ -51,11 +51,9 @@
 # @lc code=start
 class Solution:
     def moveZeroes(self, nums: list[int]) -> None:
-        left = 0
-        for right , c in enumerate(nums):
-            if c != 0 :
-                nums[left], nums[right] = nums[right] , nums[left ]
-                left += 1
+        left = 0 
+        for right , c  in enumerate ( nums):
+            if c ! = 0
 
         
 

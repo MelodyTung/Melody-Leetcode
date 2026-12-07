@@ -7,11 +7,12 @@
 # @lc code=start
 class Solution(object):
     def twoSum(self, nums, target):
-        d = {}
+        d = {} 
         for i, x in enumerate(nums):
-            if target-x in d:
-                return [i, d[target-x]]
+            if target - x in d : 
+                return [i , d[target - x ]]
             d[x] = i
+            
         
         
 # @lc code=end
